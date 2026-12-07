@@ -4,17 +4,23 @@ import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { Reveal } from "@/components/site/Reveal";
+import { breadcrumbs, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/pricing")({
-  head: () => ({
-    meta: [
-      { title: "How we price | Radixyn" },
-      { name: "description", content: "How Radixyn prices custom builds: fixed scope, monthly retainer, or a one-off audit." },
-      { property: "og:title", content: "How we price | Radixyn" },
-      { property: "og:url", content: "/pricing" },
-    ],
-    links: [{ rel: "canonical", href: "/pricing" }],
-  }),
+  head: () =>
+    seo({
+      title: "Pricing for custom software builds | Radixyn",
+      description: "How Radixyn prices custom software: fixed-scope projects, monthly retainers, or a one-off code and architecture audit. Every option starts with a written scope.",
+      path: "/pricing",
+      jsonLd: [
+        breadcrumbs([{ name: "Pricing", path: "/pricing" }]),
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        },
+      ],
+    }),
   component: PricingPage,
 });
 

@@ -4,18 +4,23 @@ import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
 import { ProductRow } from "@/components/site/Rows";
 import { products } from "@/lib/products";
+import { abs, breadcrumbs, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/products/")({
-  head: () => ({
-    meta: [
-      { title: "Products | Radixyn" },
-      { name: "description", content: "Software built by Radixyn. Some products are free, some are paid." },
-      { property: "og:title", content: "Products | Radixyn" },
-      { property: "og:description", content: "Software built by Radixyn. Some free, some paid." },
-      { property: "og:url", content: "/products" },
-    ],
-    links: [{ rel: "canonical", href: "/products" }],
-  }),
+  head: () =>
+    seo({
+      title: "Software products by Radixyn | Free and paid apps",
+      description: `Software built and maintained by Radixyn: ${products.map((p) => p.title).join(", ")}. Some are free, some are paid, all have a live demo.`,
+      path: "/products",
+      jsonLd: [
+        breadcrumbs([{ name: "Products", path: "/products" }]),
+        {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          itemListElement: products.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.title, url: abs(`/products/${p.slug}`) })),
+        },
+      ],
+    }),
   component: ProductsPage,
 });
 

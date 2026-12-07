@@ -12,7 +12,20 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // routeRules is passed through to Nitro at runtime; the wrapper's types just don't list it.
   nitro: {
     preset: "vercel",
+    // @ts-expect-error see comment above
+    routeRules: {
+      "/**": {
+        headers: {
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "SAMEORIGIN",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+        },
+      },
+      "/assets/**": { headers: { "Cache-Control": "public, max-age=31536000, immutable" } },
+    },
   },
 });

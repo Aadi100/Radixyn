@@ -11,18 +11,19 @@ import { Label } from "@/components/ui/label";
 import { PageHero } from "@/components/site/PageHero";
 import { toast } from "sonner";
 import { SITE } from "@/lib/site";
+import { abs, breadcrumbs, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact | Radixyn" },
-      { name: "description", content: "Ask about a product or request a custom build. Radixyn replies within one business day." },
-      { property: "og:title", content: "Contact Radixyn" },
-      { property: "og:description", content: "We reply within one business day." },
-      { property: "og:url", content: "/contact" },
-    ],
-    links: [{ rel: "canonical", href: "/contact" }],
-  }),
+  head: () =>
+    seo({
+      title: "Contact Radixyn | Request a custom software build",
+      description: "Ask about a Radixyn product or request a custom web, mobile, cloud or IoT build. Tell us what you need and we reply within one business day.",
+      path: "/contact",
+      jsonLd: [
+        breadcrumbs([{ name: "Contact", path: "/contact" }]),
+        { "@context": "https://schema.org", "@type": "ContactPage", url: abs("/contact"), mainEntity: { "@id": `${SITE.url}/#org` } },
+      ],
+    }),
   validateSearch: z.object({ type: z.string().optional() }),
   component: ContactPage,
 });

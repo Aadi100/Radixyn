@@ -9,18 +9,22 @@ import { Configurator } from "@/components/site/Configurator";
 import { Magnetic } from "@/components/site/Magnetic";
 import { products } from "@/lib/products";
 import { work } from "@/lib/work";
+import { SITE } from "@/lib/site";
+import { abs, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Radixyn | Software products and custom builds" },
-      { name: "description", content: "Radixyn builds software products, free and paid, and takes on custom projects: web, mobile, cloud and hardware." },
-      { property: "og:title", content: "Radixyn | Software products and custom builds" },
-      { property: "og:description", content: "Free and paid software products, plus custom builds to your spec." },
-      { property: "og:url", content: "/" },
-    ],
-    links: [{ rel: "canonical", href: "/" }],
-  }),
+  head: () =>
+    seo({
+      title: `${SITE.name} | ${SITE.tagline}`,
+      description: SITE.description,
+      path: "/",
+      jsonLd: [{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Radixyn products",
+        itemListElement: products.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.title, url: abs(`/products/${p.slug}`) })),
+      }],
+    }),
   component: HomePage,
 });
 

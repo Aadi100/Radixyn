@@ -4,18 +4,28 @@ import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
 import { WorkRow } from "@/components/site/Rows";
 import { work } from "@/lib/work";
+import { SITE } from "@/lib/site";
+import { breadcrumbs, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/work")({
-  head: () => ({
-    meta: [
-      { title: "Client work | Radixyn" },
-      { name: "description", content: "Software Radixyn has built for clients." },
-      { property: "og:title", content: "Client work | Radixyn" },
-      { property: "og:description", content: "Software Radixyn has built for clients." },
-      { property: "og:url", content: "/work" },
-    ],
-    links: [{ rel: "canonical", href: "/work" }],
-  }),
+  head: () =>
+    seo({
+      title: "Client work and case studies | Radixyn",
+      description: "Custom software Radixyn has built for clients: the problem each one had, what we built, and the result. Logistics, healthcare and IoT projects.",
+      path: "/work",
+      jsonLd: [
+        breadcrumbs([{ name: "Client work", path: "/work" }]),
+        {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          itemListElement: work.map((w, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: { "@type": "CreativeWork", name: w.title, description: w.result, creator: { "@id": `${SITE.url}/#org` } },
+          })),
+        },
+      ],
+    }),
   component: WorkPage,
 });
 

@@ -7,6 +7,8 @@ import { ProductDemo } from "@/components/site/ProductDemo";
 import { Tilt } from "@/components/site/Tilt";
 import { Magnetic } from "@/components/site/Magnetic";
 import { getProduct } from "@/lib/products";
+import { SITE } from "@/lib/site";
+import { abs, breadcrumbs, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
@@ -14,21 +16,45 @@ export const Route = createFileRoute("/products/$slug")({
     if (!product) throw notFound();
     return product;
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData?.title ?? "Product"} | Radixyn` },
-      { name: "description", content: loaderData?.tagline ?? "" },
-      { property: "og:title", content: `${loaderData?.title ?? "Product"} | Radixyn` },
-      { property: "og:description", content: loaderData?.tagline ?? "" },
-      ...(loaderData?.img ? [{ property: "og:image", content: loaderData.img }] : []),
-    ],
-  }),
+  head: ({ loaderData: p }) => {
+    if (!p) return seo({ title: "Product not found | Radixyn", description: SITE.description, path: "/products", noindex: true });
+    const path = `/products/${p.slug}`;
+    const price = p.price === "Free" ? "0" : (p.priceLabel.match(/[\d.]+/)?.[0] ?? "0");
+    return seo({
+      title: `${p.title}: ${p.tagline.replace(/\.$/, "")} | ${p.category} by Radixyn`,
+      description: `${p.desc} ${p.priceLabel}.`,
+      path,
+      image: p.img,
+      imageAlt: `${p.title} screenshot`,
+      type: "product",
+      jsonLd: [
+        breadcrumbs([{ name: "Products", path: "/products" }, { name: p.title, path }]),
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: p.title,
+          description: p.long,
+          applicationCategory: p.category === "Web app" ? "ProductivityApplication" : "BusinessApplication",
+          operatingSystem: "Web",
+          url: abs(path),
+          image: abs(p.img),
+          softwareVersion: p.releases[0]?.version,
+          datePublished: p.releases[p.releases.length - 1]?.date,
+          dateModified: p.releases[0]?.date,
+          featureList: p.features.map((f) => f.t),
+          publisher: { "@id": `${SITE.url}/#org` },
+          ...(p.repoUrl ? { codeRepository: p.repoUrl } : {}),
+          offers: { "@type": "Offer", price, priceCurrency: "USD", url: abs(path), availability: "https://schema.org/InStock" },
+        },
+      ],
+    });
+  },
   component: ProductPage,
 });
 
 function ProductPage() {
   const p = Route.useLoaderData();
-  const buy = p.price === "Free" ? p.repoUrl ?? "/contact" : p.buyUrl ?? `mailto:hello@radixyn.com?subject=Buy ${p.title}`;
+  const buy = p.price === "Free" ? p.repoUrl ?? "/contact" : p.buyUrl ?? `mailto:${SITE.email}?subject=Buy ${p.title}`;
   const external = buy.startsWith("http") || buy.startsWith("mailto");
   return (
     <>
@@ -55,7 +81,7 @@ function ProductPage() {
             </div>
           </Reveal>
           <Tilt max={6}>
-            <img src={p.img} alt={`${p.title} screenshot`} width={1280} height={800} className="aspect-[16/10] w-full border border-foreground/80 object-cover" />
+            <img src={p.img} alt={`${p.title} screenshot`} width={1280} height={800} fetchPriority="high" decoding="async" className="aspect-[16/10] w-full border border-foreground/80 object-cover" />
           </Tilt>
         </div>
       </section>

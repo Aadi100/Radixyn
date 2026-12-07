@@ -2,17 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { changelog } from "@/lib/changelog";
+import { breadcrumbs, seo } from "@/lib/seo";
+import { products } from "@/lib/products";
 
 export const Route = createFileRoute("/changelog")({
-  head: () => ({
-    meta: [
-      { title: "Changelog | Radixyn" },
-      { name: "description", content: "Every release of every Radixyn product, newest first." },
-      { property: "og:title", content: "Changelog | Radixyn" },
-      { property: "og:url", content: "/changelog" },
-    ],
-    links: [{ rel: "canonical", href: "/changelog" }],
-  }),
+  head: () =>
+    seo({
+      title: "Changelog | Radixyn product releases",
+      description: `Every release of every Radixyn product, newest first: new features, fixes and version notes for ${products.map((p) => p.title).join(", ")}.`,
+      path: "/changelog",
+      jsonLd: [breadcrumbs([{ name: "Changelog", path: "/changelog" }])],
+    }),
   component: ChangelogPage,
 });
 

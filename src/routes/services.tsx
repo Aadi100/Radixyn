@@ -3,18 +3,29 @@ import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
+import { SITE } from "@/lib/site";
+import { abs, breadcrumbs, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Custom builds | Radixyn" },
-      { name: "description", content: "Custom web, mobile, cloud and hardware software built to your spec by Radixyn." },
-      { property: "og:title", content: "Custom builds | Radixyn" },
-      { property: "og:description", content: "Custom software built to your spec." },
-      { property: "og:url", content: "/services" },
-    ],
-    links: [{ rel: "canonical", href: "/services" }],
-  }),
+  head: () =>
+    seo({
+      title: "Custom software development | Web, mobile, cloud and IoT | Radixyn",
+      description: "Radixyn builds custom software to your spec: web apps, iOS and Android apps, cloud and DevOps, IoT firmware, product design and code audits.",
+      path: "/services",
+      jsonLd: [
+        breadcrumbs([{ name: "Custom builds", path: "/services" }]),
+        ...services.map((s) => ({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: s.title,
+          description: s.desc,
+          serviceType: s.title,
+          provider: { "@id": `${SITE.url}/#org` },
+          areaServed: "Worldwide",
+          url: abs("/services"),
+        })),
+      ],
+    }),
   component: ServicesPage,
 });
 

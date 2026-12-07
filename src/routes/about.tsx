@@ -2,18 +2,20 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
+import { SITE } from "@/lib/site";
+import { abs, breadcrumbs, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About | Radixyn" },
-      { name: "description", content: "Radixyn is a software company that makes its own products and builds custom software for clients." },
-      { property: "og:title", content: "About Radixyn" },
-      { property: "og:description", content: "Who we are and how we work." },
-      { property: "og:url", content: "/about" },
-    ],
-    links: [{ rel: "canonical", href: "/about" }],
-  }),
+  head: () =>
+    seo({
+      title: "About Radixyn | Independent software studio",
+      description: "Radixyn is a software company that ships its own free and paid products and builds custom web, mobile, cloud and IoT software for clients.",
+      path: "/about",
+      jsonLd: [
+        breadcrumbs([{ name: "About", path: "/about" }]),
+        { "@context": "https://schema.org", "@type": "AboutPage", url: abs("/about"), mainEntity: { "@id": `${SITE.url}/#org` } },
+      ],
+    }),
   component: AboutPage,
 });
 
