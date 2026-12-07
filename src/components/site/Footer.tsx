@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Github, Mail } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { work } from "@/lib/work";
+import { changelog } from "@/lib/changelog";
 
 export function Footer() {
   return (
@@ -12,7 +14,7 @@ export function Footer() {
               <span className="text-xl font-extrabold tracking-tight">Radixyn<span className="text-primary">.</span></span>
             </Link>
             <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-              Software products, free and paid, and custom builds for web, mobile, cloud and hardware.
+              Our own software products, and custom builds for web, mobile, cloud and hardware.
             </p>
             <div className="mt-6 flex gap-3">
               {[
@@ -37,10 +39,10 @@ export function Footer() {
             <h4 className="text-sm font-semibold">Company</h4>
             <ul className="mt-2 grid grid-cols-2 gap-x-6 text-sm text-muted-foreground md:block">
               <li><Link to="/pricing" className="block py-2 hover:text-foreground md:py-1">Pricing</Link></li>
-              <li><Link to="/changelog" className="block py-2 hover:text-foreground md:py-1">Changelog</Link></li>
+              {changelog.length > 0 && <li><Link to="/changelog" className="block py-2 hover:text-foreground md:py-1">Changelog</Link></li>}
               <li><Link to="/about" className="block py-2 hover:text-foreground md:py-1">About</Link></li>
               <li><Link to="/products" className="block py-2 hover:text-foreground md:py-1">Products</Link></li>
-              <li><Link to="/work" className="block py-2 hover:text-foreground md:py-1">Client work</Link></li>
+              {work.length > 0 && <li><Link to="/work" className="block py-2 hover:text-foreground md:py-1">Client work</Link></li>}
               <li><Link to="/services" className="block py-2 hover:text-foreground md:py-1">Custom builds</Link></li>
               <li><Link to="/contact" className="block py-2 hover:text-foreground md:py-1">Contact</Link></li>
             </ul>

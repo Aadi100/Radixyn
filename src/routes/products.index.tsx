@@ -10,7 +10,7 @@ export const Route = createFileRoute("/products/")({
   head: () =>
     seo({
       title: "Software products by Radixyn | Free and paid apps",
-      description: `Software built and maintained by Radixyn: ${products.map((p) => p.title).join(", ")}. Some are free, some are paid, all have a live demo.`,
+      description: `Software built and maintained by Radixyn: ${products.map((p) => p.title).join(", ")}. Each one has a live demo you can try here.`,
       path: "/products",
       jsonLd: [
         breadcrumbs([{ name: "Products", path: "/products" }]),
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/products/")({
 function ProductsPage() {
   return (
     <>
-      <PageHero eyebrow="Products" title="Things we've built and shipped" description="Use them as they are. Some are free, some are paid." variant="stack" />
+      <PageHero eyebrow="Products" title="Things we've built and shipped" description="Software we build and run ourselves. Open it and use it." variant="stack" />
 
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

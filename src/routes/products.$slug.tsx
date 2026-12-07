@@ -44,6 +44,7 @@ export const Route = createFileRoute("/products/$slug")({
           featureList: p.features.map((f) => f.t),
           publisher: { "@id": `${SITE.url}/#org` },
           ...(p.repoUrl ? { codeRepository: p.repoUrl } : {}),
+          ...(p.liveUrl ? { sameAs: [p.liveUrl], installUrl: p.liveUrl } : {}),
           offers: { "@type": "Offer", price, priceCurrency: "USD", url: abs(path), availability: "https://schema.org/InStock" },
         },
       ],
@@ -54,8 +55,11 @@ export const Route = createFileRoute("/products/$slug")({
 
 function ProductPage() {
   const p = Route.useLoaderData();
-  const buy = p.price === "Free" ? p.repoUrl ?? "/contact" : p.buyUrl ?? `mailto:${SITE.email}?subject=Buy ${p.title}`;
+  const buy = p.liveUrl ?? (p.price === "Free" ? p.repoUrl ?? "/contact" : p.buyUrl ?? `mailto:${SITE.email}?subject=Buy ${p.title}`);
   const external = buy.startsWith("http") || buy.startsWith("mailto");
+  const cta = p.liveUrl
+    ? p.price === "Free" ? "Use it free" : `Start for ${p.priceLabel}`
+    : p.price === "Free" ? (p.repoUrl ? "Get it on GitHub" : "Use it free") : `Buy for ${p.priceLabel}`;
   return (
     <>
       <section className="relative isolate overflow-hidden border-b border-foreground/80">
@@ -64,14 +68,14 @@ function ProductPage() {
           <Reveal>
             <Link to="/products" className="font-mono-label -my-3 inline-block py-3 text-muted-foreground hover:text-primary">&larr; All products</Link>
             <p className="font-mono-label mt-8 text-primary">( {p.category} )</p>
-            <h1 className="mt-4 text-5xl font-semibold leading-[1] sm:text-7xl">{p.title}</h1>
+            <h1 className="mt-4 text-[2.6rem] font-semibold leading-[1] sm:text-7xl">{p.title}</h1>
             <p className="mt-6 max-w-md text-xl">{p.tagline}</p>
             <p className="mt-4 max-w-md text-muted-foreground">{p.desc}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Magnetic>
                 <Button asChild size="lg">
                   {external ? (
-                    <a href={buy}>{p.price === "Free" ? (p.repoUrl ? "Get it on GitHub" : "Use it free") : `Buy for ${p.priceLabel}`} <ArrowRight className="size-4" /></a>
+                    <a href={buy}>{cta} <ArrowRight className="size-4" /></a>
                   ) : (
                     <Link to="/contact">Use it free <ArrowRight className="size-4" /></Link>
                   )}
@@ -112,6 +116,9 @@ function ProductPage() {
               {p.repoUrl && (
                 <Button asChild variant="outline" className="mt-6"><a href={p.repoUrl}><Github className="size-4" /> Source on GitHub</a></Button>
               )}
+              {p.liveUrl && (
+                <Button asChild variant="outline" className="mt-6"><a href={p.liveUrl}>Open {new URL(p.liveUrl).host} <ArrowRight className="size-4" /></a></Button>
+              )}
             </Reveal>
           </div>
         </div>
@@ -134,6 +141,7 @@ function ProductPage() {
         </div>
       </section>
 
+      {p.releases.length > 0 && (
       <section className="border-t border-border pb-24 pt-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader eyebrow="Changelog" title="Recent releases" />
@@ -148,6 +156,7 @@ function ProductPage() {
           </div>
         </div>
       </section>
+      )}
     </>
   );
 }

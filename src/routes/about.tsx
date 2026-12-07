@@ -9,7 +9,7 @@ export const Route = createFileRoute("/about")({
   head: () =>
     seo({
       title: "About Radixyn | Independent software studio",
-      description: "Radixyn is a software company that ships its own free and paid products and builds custom web, mobile, cloud and IoT software for clients.",
+      description: "Radixyn is a software company that ships its own software products and builds custom web, mobile, cloud and IoT software for clients.",
       path: "/about",
       jsonLd: [
         breadcrumbs([{ name: "About", path: "/about" }]),

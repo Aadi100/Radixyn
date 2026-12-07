@@ -4,10 +4,12 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "@/lib/utils";
+import { work } from "@/lib/work";
 
+// Client work only shows once there are real entries in src/lib/work.ts.
 const links = [
   { to: "/products", label: "Products" },
-  { to: "/work", label: "Client work" },
+  ...(work.length ? [{ to: "/work", label: "Client work" } as const] : []),
   { to: "/services", label: "Custom builds" },
   { to: "/pricing", label: "Pricing" },
   { to: "/about", label: "About" },

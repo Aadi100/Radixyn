@@ -11,6 +11,7 @@ export const Route = createFileRoute("/changelog")({
       title: "Changelog | Radixyn product releases",
       description: `Every release of every Radixyn product, newest first: new features, fixes and version notes for ${products.map((p) => p.title).join(", ")}.`,
       path: "/changelog",
+      noindex: changelog.length === 0,
       jsonLd: [breadcrumbs([{ name: "Changelog", path: "/changelog" }])],
     }),
   component: ChangelogPage,
@@ -33,6 +34,12 @@ function ChangelogPage() {
               </Reveal>
             ))}
           </div>
+          {changelog.length === 0 && (
+            <p className="max-w-xl py-10 text-lg text-muted-foreground">
+              No release notes yet. Release notes will appear here as each product ships updates. Browse the{" "}
+              <Link to="/products" className="text-primary underline underline-offset-4">products</Link> in the meantime.
+            </p>
+          )}
         </div>
       </section>
     </>

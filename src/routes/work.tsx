@@ -11,8 +11,9 @@ export const Route = createFileRoute("/work")({
   head: () =>
     seo({
       title: "Client work and case studies | Radixyn",
-      description: "Custom software Radixyn has built for clients: the problem each one had, what we built, and the result. Logistics, healthcare and IoT projects.",
+      description: "Custom software Radixyn has built for clients: the problem each one had, what we built, and the result.",
       path: "/work",
+      noindex: work.length === 0,
       jsonLd: [
         breadcrumbs([{ name: "Client work", path: "/work" }]),
         {
@@ -38,6 +39,12 @@ function WorkPage() {
           <div className="border-t border-border">
             {work.map((w, i) => <WorkRow key={w.title} w={w} i={i} />)}
           </div>
+          {work.length === 0 && (
+            <p className="max-w-xl py-10 text-lg text-muted-foreground">
+              Case studies will go here once clients have signed off on sharing them. In the meantime, see what we've{" "}
+              <Link to="/products" className="text-primary underline underline-offset-4">built for ourselves</Link>.
+            </p>
+          )}
           <div className="mt-14">
             <Button asChild size="lg"><Link to="/contact">Start your project <ArrowRight className="size-4" /></Link></Button>
           </div>

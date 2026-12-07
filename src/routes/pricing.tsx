@@ -24,19 +24,19 @@ export const Route = createFileRoute("/pricing")({
   component: PricingPage,
 });
 
-// DUMMY NUMBERS. Replace with your real rates.
+// Add real starting prices to `from` when you're ready to publish them.
 const models = [
-  { n: "Fixed scope", from: "From $4,000", d: "One defined project, one price. Best when you know what you want built.", pts: ["Written scope before work starts", "Weekly working builds", "You own the code"], type: "web" },
-  { n: "Monthly retainer", from: "From $2,500 / month", d: "A set number of build days each month. Best for products that keep changing.", pts: ["Priority turnaround", "Cancel with 30 days notice", "Roadmap reviewed monthly"], type: "web" },
-  { n: "Audit", from: "From $900", d: "A review of your code or architecture with a written list of fixes.", pts: ["Delivered in 5 working days", "Security and performance", "Fix list ranked by impact"], type: "cloud" },
+  { n: "Fixed scope", from: "One fixed price", d: "One defined project, one price. Best when you know what you want built.", pts: ["Written scope before work starts", "Regular working builds", "You own the code"], type: "web" },
+  { n: "Monthly retainer", from: "Billed monthly", d: "A set amount of build time each month. Best for products that keep changing.", pts: ["Priority turnaround", "Roadmap reviewed together", "Scale up or down as needed"], type: "web" },
+  { n: "Audit", from: "Fixed fee", d: "A review of your code or architecture with a written list of fixes.", pts: ["Security and performance", "Fix list ranked by impact", "Written report you keep"], type: "cloud" },
 ];
 
 const faqs = [
   { q: "How do you estimate a project?", a: "We read your brief, ask questions, and split it into pieces we can size. You get the pieces, the price of each, and the total before you agree to anything." },
   { q: "Who owns the code?", a: "You do, once the invoice is paid. We keep nothing exclusive." },
   { q: "What if the scope changes?", a: "Small changes are absorbed. Larger ones get a written change note with a price, and nothing starts until you approve it." },
-  { q: "Do you offer support after launch?", a: "Yes. Thirty days of fixes are included. After that you can move to a retainer or pay per fix." },
-  { q: "How do you take payment?", a: "Half to start, half on delivery for fixed projects. Retainers are billed monthly." },
+  { q: "Do you offer support after launch?", a: "Yes. A period of fixes after launch is agreed in the scope, and after that you can move to a retainer or pay per fix." },
+  { q: "How do you take payment?", a: "Payment terms are set out in the written scope before any work starts. Retainers are billed monthly." },
 ];
 
 function PricingPage() {

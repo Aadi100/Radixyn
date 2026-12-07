@@ -28,13 +28,6 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const numbers = [
-  { k: "4", v: "Products shipped" },
-  { k: "38", v: "Client projects" },
-  { k: "16k", v: "People using our software" },
-  { k: "3", v: "Countries served" },
-];
-
 const steps = [
   { t: "Brief", d: "Send a short description of the problem. We reply with questions, not a pitch." },
   { t: "Scope", d: "A written scope, a price or estimate, and a timeline." },
@@ -55,7 +48,7 @@ function HomePage() {
             <span className="text-primary">Software we'll build for you.</span>
           </h1>
           <p className="mt-6 max-w-md animate-fade-up text-base text-muted-foreground sm:text-lg md:mt-8" style={{ animationDelay: "0.16s" }}>
-            Our own products, some free and some paid. And custom software for people who need something specific.
+            Our own products, like a free AI checker and humanizer. And custom software for people who need something specific.
           </p>
           {/* In the page flow on phones so it never sits on the text; floats right from md up. */}
           <Scene3D variant="core" className="relative -z-10 mx-auto h-[300px] w-full max-w-[360px] sm:h-[400px] sm:max-w-[460px] lg:absolute lg:right-0 lg:top-4 lg:h-[680px] lg:w-[680px] lg:max-w-none" />
@@ -72,22 +65,9 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="border-b border-border">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 px-4 sm:px-6 md:grid-cols-4 lg:px-8">
-          {numbers.map((n, i) => (
-            <Reveal key={n.v} delay={i * 0.06}>
-              <div className="border-b border-r border-border p-6 md:border-b-0 md:last:border-r-0">
-                <div className="text-4xl font-semibold text-primary sm:text-5xl">{n.k}</div>
-                <div className="font-mono-label mt-2 text-muted-foreground">{n.v}</div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader eyebrow="Products" title="Things we've built and shipped" description="Free ones cost nothing. Paid ones say so up front." />
+          <SectionHeader eyebrow="Products" title="Things we've built and shipped" description="Built, run and maintained by us. Open one and use it now." />
           <div className="mt-12 border-t border-border">
             {products.map((p, i) => <ProductRow key={p.title} p={p} i={i} />)}
           </div>
@@ -95,15 +75,17 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader eyebrow="Client work" title="Built for other people" />
-          <div className="mt-12 border-t border-border">
-            {work.map((w, i) => <WorkRow key={w.title} w={w} i={i} />)}
+      {work.length > 0 && (
+        <section className="pb-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionHeader eyebrow="Client work" title="Built for other people" />
+            <div className="mt-12 border-t border-border">
+              {work.map((w, i) => <WorkRow key={w.title} w={w} i={i} />)}
+            </div>
+            <div className="mt-8"><Button asChild variant="outline"><Link to="/work">All client work <ArrowRight className="size-4" /></Link></Button></div>
           </div>
-          <div className="mt-8"><Button asChild variant="outline"><Link to="/work">All client work <ArrowRight className="size-4" /></Link></Button></div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="border-y border-foreground/80 bg-muted/40 py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -112,21 +94,23 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader eyebrow="Clients" title="What people say" />
-          <div className="mt-12 grid border-t border-foreground/80 md:grid-cols-2">
-            {work.filter((w) => w.quote).map((w, i) => (
-              <Reveal key={w.title} delay={i * 0.1}>
-                <figure className="h-full border-b border-border p-8 md:border-r md:last:border-r-0">
-                  <blockquote className="text-2xl font-medium leading-snug">"{w.quote!.text}"</blockquote>
-                  <figcaption className="font-mono-label mt-6 text-muted-foreground">{w.quote!.who}, {w.quote!.role}</figcaption>
-                </figure>
-              </Reveal>
-            ))}
+      {work.some((w) => w.quote) && (
+        <section className="py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionHeader eyebrow="Clients" title="What people say" />
+            <div className="mt-12 grid border-t border-foreground/80 md:grid-cols-2">
+              {work.filter((w) => w.quote).map((w, i) => (
+                <Reveal key={w.title} delay={i * 0.1}>
+                  <figure className="h-full border-b border-border p-8 md:border-r md:last:border-r-0">
+                    <blockquote className="text-2xl font-medium leading-snug">"{w.quote!.text}"</blockquote>
+                    <figcaption className="font-mono-label mt-6 text-muted-foreground">{w.quote!.who}, {w.quote!.role}</figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

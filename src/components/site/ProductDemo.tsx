@@ -86,7 +86,43 @@ function Terminal({ demo }: { demo: Extract<Demo, { type: "terminal" }> }) {
   );
 }
 
+// A cut-down slice of the Humanizer's checker: it only flags stock AI phrases.
+const STOCK = [
+  "in today's fast-paced world", "plays a crucial role", "delve into", "a testament to", "furthermore", "moreover",
+  "in conclusion", "multifaceted", "seamless", "paramount", "leverage", "comprehensive", "underscores", "navigate the",
+  "it is important to note", "ever-evolving", "robust", "unlock the potential", "game-changer", "landscape",
+];
+const PHRASE_RE = new RegExp(`(${STOCK.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
+const SAMPLE =
+  "In today's fast-paced world, artificial intelligence plays a crucial role in modern software. Furthermore, teams must delve into comprehensive strategies to leverage automation. We shipped the fix on Tuesday and it cut support tickets in half.";
+
+function Phrases() {
+  const [text, setText] = useState(SAMPLE);
+  const parts = text.split(PHRASE_RE);
+  const hits = parts.filter((_, i) => i % 2 === 1);
+  return (
+    <div className={frame}>
+      {bar("humanizer / phrase check")}
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value.slice(0, 600))}
+        rows={6}
+        aria-label="Text to check"
+        className="block w-full resize-none border-b border-border bg-transparent px-4 py-3 text-sm outline-none"
+      />
+      <p className="min-h-28 px-4 py-3 text-sm leading-relaxed">
+        {parts.map((p, i) => (i % 2 ? <mark key={i} className="bg-primary/20 text-foreground underline decoration-primary decoration-2 underline-offset-4">{p}</mark> : <span key={i}>{p}</span>))}
+      </p>
+      <div className="font-mono-label flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-2 text-muted-foreground">
+        <span>{hits.length} stock {hits.length === 1 ? "phrase" : "phrases"}</span>
+        <a href="https://humanizer.radixyn.com/" className="text-primary hover:underline">Full check: rhythm, variety, openings &rarr;</a>
+      </div>
+    </div>
+  );
+}
+
 export function ProductDemo({ demo }: { demo: Demo }) {
+  if (demo.type === "phrases") return <Phrases />;
   if (demo.type === "tasks") return <Tasks />;
   if (demo.type === "chart") return <Chart />;
   return <Terminal demo={demo} />;

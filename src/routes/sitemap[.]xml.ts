@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { products } from "@/lib/products";
 import { changelog } from "@/lib/changelog";
+import { work } from "@/lib/work";
 import { abs } from "@/lib/seo";
 
 interface SitemapEntry { path: string; changefreq: string; priority: string; lastmod?: string; image?: string }
@@ -16,9 +17,9 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/products", changefreq: "weekly", priority: "0.9", lastmod: latest },
           ...products.map((p) => ({ path: `/products/${p.slug}`, changefreq: "monthly", priority: "0.8", lastmod: p.releases[0]?.date, image: p.img })),
           { path: "/services", changefreq: "monthly", priority: "0.9" },
-          { path: "/work", changefreq: "monthly", priority: "0.8" },
+          ...(work.length ? [{ path: "/work", changefreq: "monthly", priority: "0.8" }] : []),
           { path: "/pricing", changefreq: "monthly", priority: "0.7" },
-          { path: "/changelog", changefreq: "weekly", priority: "0.6", lastmod: latest },
+          ...(changelog.length ? [{ path: "/changelog", changefreq: "weekly", priority: "0.6", lastmod: latest }] : []),
           { path: "/about", changefreq: "yearly", priority: "0.5" },
           { path: "/contact", changefreq: "yearly", priority: "0.6" },
           { path: "/privacy", changefreq: "yearly", priority: "0.3" },
