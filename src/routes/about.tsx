@@ -1,15 +1,15 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Card } from "@/components/ui/card";
-import { SectionHeader } from "@/components/site/SectionHeader";
-import { Target, Heart, Sparkles } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Reveal } from "@/components/site/Reveal";
+import { Button } from "@/components/ui/button";
+import { PageHero } from "@/components/site/PageHero";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us — Nexora Software House" },
-      { name: "description", content: "Meet the team and mission behind Nexora — engineers, designers and operators building software with intent." },
-      { property: "og:title", content: "About Nexora" },
-      { property: "og:description", content: "Our team, mission and values." },
+      { title: "About | Radixyn" },
+      { name: "description", content: "Radixyn is a software company that makes its own products and builds custom software for clients." },
+      { property: "og:title", content: "About Radixyn" },
+      { property: "og:description", content: "Who we are and how we work." },
       { property: "og:url", content: "/about" },
     ],
     links: [{ rel: "canonical", href: "/about" }],
@@ -17,92 +17,34 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
-const team = [
-  { name: "Elena Voss", role: "Co-founder & CEO", initials: "EV" },
-  { name: "Daniel Park", role: "Co-founder & CTO", initials: "DP" },
-  { name: "Priya Menon", role: "Head of Design", initials: "PM" },
-  { name: "Jonas Eklund", role: "Head of Engineering", initials: "JE" },
-  { name: "Maya Okafor", role: "VP, Cloud Platform", initials: "MO" },
-  { name: "Tomás Rivera", role: "Lead Mobile Engineer", initials: "TR" },
-  { name: "Hana Suzuki", role: "Lead Designer", initials: "HS" },
-  { name: "Lukas Brandt", role: "Hardware Lead", initials: "LB" },
-];
-
-const values = [
-  { Icon: Target, t: "Outcomes over output", d: "We measure success by your metrics, not lines of code." },
-  { Icon: Heart, t: "Craft is care", d: "Quality is a kindness to the next engineer and every user." },
-  { Icon: Sparkles, t: "Optimistic engineering", d: "Hard problems get solved by teams that believe they can." },
+const points = [
+  { t: "We ship our own products", d: "Building and maintaining our own software keeps our client work practical." },
+  { t: "We build to your spec", d: "Custom projects start from your problem, not from a template." },
+  { t: "Clear terms", d: "Written scope, stated price, and you own the code when it's done." },
 ];
 
 function AboutPage() {
   return (
     <>
-      <section className="border-b border-border bg-muted/20 py-24">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="About"
-            title="A software house with conviction"
-            description="We started Nexora in 2018 to bridge the gap between thoughtful design, deep engineering and the realities of shipping a real business."
-          />
-        </div>
-      </section>
+      <PageHero eyebrow="About" title="A software company that builds" description="Radixyn makes software products and takes on custom projects." variant="helix" />
 
       <section className="py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            <div className="animate-fade-up">
-              <span className="inline-block rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-                Our mission
-              </span>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                Build software the world can rely on.
-              </h2>
-              <p className="mt-6 text-muted-foreground">
-                We partner with founders, product teams and operators to design and build software that
-                holds up — under scale, under scrutiny, and over years of evolution. Our work spans web,
-                mobile, cloud and hardware, but our promise is constant: senior engineering and calm execution.
-              </p>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-1">
-              {values.map(({ Icon, t, d }, i) => (
-                <Card
-                  key={t}
-                  className="animate-fade-up border-border p-6"
-                  style={{ animationDelay: `${i * 0.08}s` }}
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="gradient-bg flex size-10 shrink-0 items-center justify-center rounded-lg text-primary-foreground">
-                      <Icon className="size-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold">{t}</h3>
-                      <p className="mt-1 text-sm text-muted-foreground">{d}</p>
-                    </div>
-                  </div>
-                </Card>
-              ))}
-            </div>
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-5">
+            <h2 className="text-3xl font-semibold leading-[1.05] sm:text-4xl">Two ways to work with us</h2>
+            <p className="mt-6 text-muted-foreground">
+              Use one of our products, free or paid, and be running in minutes. Or hire us to build something of your own: a web app, a mobile app, cloud infrastructure or a connected device.
+            </p>
+            <Button asChild className="mt-8"><Link to="/contact">Talk to us</Link></Button>
           </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border bg-muted/20 py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader eyebrow="The team" title="People behind the products" />
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {team.map((m, i) => (
-              <Card
-                key={m.name}
-                className="group animate-fade-up border-border p-6 text-center transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
-                style={{ animationDelay: `${i * 0.05}s` }}
-              >
-                <div className="gradient-bg mx-auto flex size-20 items-center justify-center rounded-full text-xl font-bold text-primary-foreground transition-transform group-hover:scale-105">
-                  {m.initials}
+          <div className="lg:col-span-7">
+            {points.map((p, i) => (
+              <Reveal key={p.t} delay={i * 0.06}>
+                <div className="flex gap-6 border-t border-border py-7">
+                  <span className="font-mono-label text-primary">{String(i + 1).padStart(2, "0")}</span>
+                  <div><h3 className="text-xl font-semibold">{p.t}</h3><p className="mt-2 text-muted-foreground">{p.d}</p></div>
                 </div>
-                <h3 className="mt-4 font-semibold">{m.name}</h3>
-                <p className="text-sm text-muted-foreground">{m.role}</p>
-              </Card>
+              </Reveal>
             ))}
           </div>
         </div>

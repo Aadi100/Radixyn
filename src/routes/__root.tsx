@@ -3,6 +3,7 @@ import {
   Outlet,
   Link,
   createRootRouteWithContext,
+  useRouterState,
   useRouter,
   HeadContent,
   Scripts,
@@ -13,6 +14,10 @@ import { type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
+import { Cursor } from "@/components/site/Cursor";
+import { Preloader } from "@/components/site/Preloader";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { PlaceholderBadge } from "@/components/site/PlaceholderBadge";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -69,10 +74,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Nexora — Software House Engineering Modern Products" },
-      { name: "description", content: "Nexora is a software house building web, mobile, cloud and hardware-integrated products for ambitious teams." },
-      { name: "author", content: "Nexora" },
-      { property: "og:site_name", content: "Nexora" },
+      { title: "Radixyn | Software products and custom builds" },
+      { name: "description", content: "Radixyn builds software products, free and paid, and takes on custom projects: web, mobile, cloud and hardware." },
+      { name: "author", content: "Radixyn" },
+      { property: "og:site_name", content: "Radixyn" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -80,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" },
     ],
     scripts: [
       {
@@ -110,12 +115,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
+        <Preloader />
+        <SmoothScroll />
+        <Cursor />
+        <PlaceholderBadge />
         <Navbar />
         <main className="flex-1 pt-16">
-          <Outlet />
+          <div key={pathname} className="page-in"><Outlet /></div>
         </main>
         <Footer />
         <Toaster richColors position="top-right" />

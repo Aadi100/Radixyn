@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { Reveal } from "./Reveal";
 
 interface Props {
   eyebrow?: string;
@@ -8,24 +8,16 @@ interface Props {
   className?: string;
 }
 
-export function SectionHeader({ eyebrow, title, description, align = "center", className }: Props) {
+export function SectionHeader({ eyebrow, title, description }: Props) {
   return (
-    <div
-      className={cn(
-        "mx-auto max-w-2xl animate-fade-up",
-        align === "center" ? "text-center" : "mx-0 text-left",
-        className,
-      )}
-    >
-      {eyebrow && (
-        <span className="inline-block rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-          {eyebrow}
-        </span>
-      )}
-      <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
-      {description && (
-        <p className="mt-4 text-base text-muted-foreground sm:text-lg">{description}</p>
-      )}
-    </div>
+    <Reveal>
+      <div className="grid gap-6 border-t border-foreground/80 pt-6 md:grid-cols-12">
+        <span className="font-mono-label text-muted-foreground md:col-span-3">( {eyebrow} )</span>
+        <div className="md:col-span-9">
+          <h2 className="text-3xl font-semibold leading-[1.05] sm:text-5xl">{title}</h2>
+          {description && <p className="mt-5 max-w-xl text-lg text-muted-foreground">{description}</p>}
+        </div>
+      </div>
+    </Reveal>
   );
 }

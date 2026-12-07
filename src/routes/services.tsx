@@ -1,16 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Code, Smartphone, Cloud, Cpu, Palette, Search, ArrowRight, Check } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
-import { SectionHeader } from "@/components/site/SectionHeader";
+import { PageHero } from "@/components/site/PageHero";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — Nexora Software House" },
-      { name: "description", content: "Web development, mobile apps, DevOps, cloud and hardware/software integration delivered by senior engineers." },
-      { property: "og:title", content: "Services — Nexora" },
-      { property: "og:description", content: "Web, mobile, DevOps, cloud and hardware integration." },
+      { title: "Custom builds | Radixyn" },
+      { name: "description", content: "Custom web, mobile, cloud and hardware software built to your spec by Radixyn." },
+      { property: "og:title", content: "Custom builds | Radixyn" },
+      { property: "og:description", content: "Custom software built to your spec." },
       { property: "og:url", content: "/services" },
     ],
     links: [{ rel: "canonical", href: "/services" }],
@@ -19,66 +19,45 @@ export const Route = createFileRoute("/services")({
 });
 
 const services = [
-  { Icon: Code, title: "Web Development", desc: "Custom web platforms, dashboards and SaaS products engineered for scale.", points: ["React, Next.js, TypeScript", "Design systems", "Edge & SSR"] },
-  { Icon: Smartphone, title: "Mobile Applications", desc: "Native iOS, Android and cross-platform apps with refined UX.", points: ["Swift / Kotlin", "React Native", "App Store launch"] },
-  { Icon: Cloud, title: "DevOps & Cloud", desc: "Infrastructure, CI/CD, observability and cost-optimized deployments.", points: ["AWS · GCP · Azure", "Kubernetes & Terraform", "SLO & monitoring"] },
-  { Icon: Cpu, title: "Hardware Integration", desc: "Firmware, IoT, and software-hardware bridges built for reliability.", points: ["ESP32 / STM32", "BLE & MQTT", "Edge AI"] },
-  { Icon: Palette, title: "Product Design", desc: "Design systems and interfaces engineered alongside the code.", points: ["UX research", "Component libraries", "Prototyping"] },
-  { Icon: Search, title: "Audits & Consulting", desc: "Architecture, security and performance reviews with clear next steps.", points: ["Code audits", "Security review", "Scaling plans"] },
+  { title: "Web apps", desc: "Dashboards, SaaS products and internal tools.", points: ["React, Next.js, TypeScript", "Design systems", "APIs and databases"] },
+  { title: "Mobile apps", desc: "iOS and Android apps, native or cross-platform.", points: ["Swift / Kotlin", "React Native", "App Store release"] },
+  { title: "Cloud and DevOps", desc: "Deployment pipelines, monitoring and infrastructure.", points: ["AWS, GCP, Azure", "Kubernetes and Terraform", "CI/CD and alerts"] },
+  { title: "Hardware and IoT", desc: "Firmware and software for connected devices.", points: ["ESP32 / STM32", "BLE and MQTT", "Device dashboards"] },
+  { title: "Product design", desc: "Interfaces designed alongside the code.", points: ["UX flows", "Component libraries", "Prototypes"] },
+  { title: "Audits", desc: "A review of your existing code or architecture, with a written list of fixes.", points: ["Code review", "Security check", "Performance"] },
 ];
 
 function ServicesPage() {
   return (
     <>
-      <section className="border-b border-border bg-muted/20 py-24">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="Services"
-            title="Engineering capability, end to end"
-            description="One partner across the full product lifecycle — strategy, design, build and operate."
-          />
-        </div>
-      </section>
+      <PageHero eyebrow="Custom builds" title="Software built to your spec" description="Tell us what you need. We scope it, build it and hand it over." variant="knot" />
 
-      <section className="py-24">
+      <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {services.map(({ Icon, title, desc, points }, i) => (
-              <Card
-                key={title}
-                className="group animate-fade-up border-border p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
-                style={{ animationDelay: `${i * 0.06}s` }}
-              >
-                <div className="gradient-bg mb-5 flex size-11 items-center justify-center rounded-lg text-primary-foreground transition-transform group-hover:scale-110">
-                  <Icon className="size-5" />
+          <div className="border-t border-border">
+            {services.map(({ title, desc, points }, i) => (
+              <Reveal key={title} delay={i * 0.04}>
+                <div className="grid gap-4 border-b border-border py-8 md:grid-cols-12">
+                  <span className="font-mono-label text-primary md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="text-2xl font-semibold md:col-span-4">{title}</h3>
+                  <p className="text-muted-foreground md:col-span-4">{desc}</p>
+                  <ul className="font-mono-label space-y-1 text-muted-foreground md:col-span-3">
+                    {points.map((p) => <li key={p}>+ {p}</li>)}
+                  </ul>
                 </div>
-                <h3 className="text-lg font-semibold">{title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{desc}</p>
-                <ul className="mt-5 space-y-2">
-                  {points.map((p) => (
-                    <li key={p} className="flex items-start gap-2 text-sm">
-                      <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-t border-border bg-muted/20 py-20">
-        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Have a brief in mind?</h2>
-          <p className="mt-4 text-muted-foreground">
-            Share what you're building. We respond within one business day.
-          </p>
-          <div className="mt-8">
-            <Button asChild size="lg">
-              <Link to="/contact">Start the conversation <ArrowRight className="size-4" /></Link>
-            </Button>
-          </div>
+      <section className="border-t border-foreground/80 bg-primary py-20 text-primary-foreground">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="max-w-2xl text-3xl font-semibold sm:text-5xl">Have a project in mind?</h2>
+          <p className="mt-4 max-w-md opacity-85">Describe it in a few lines. We reply within one business day.</p>
+          <Button asChild size="lg" className="mt-8 bg-foreground text-background hover:bg-foreground/85">
+            <Link to="/contact">Contact us <ArrowRight className="size-4" /></Link>
+          </Button>
         </div>
       </section>
     </>

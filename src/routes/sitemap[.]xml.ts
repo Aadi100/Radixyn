@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { products } from "@/lib/products";
 
 const BASE_URL = "";
 
@@ -11,8 +12,12 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
+          { path: "/products", changefreq: "monthly", priority: "0.8" },
+          { path: "/work", changefreq: "monthly", priority: "0.8" },
           { path: "/services", changefreq: "monthly", priority: "0.8" },
-          { path: "/portfolio", changefreq: "monthly", priority: "0.8" },
+          { path: "/pricing", changefreq: "monthly", priority: "0.7" },
+          { path: "/changelog", changefreq: "weekly", priority: "0.6" },
+          ...products.map((p) => ({ path: `/products/${p.slug}`, changefreq: "monthly", priority: "0.7" })),
           { path: "/about", changefreq: "yearly", priority: "0.6" },
           { path: "/contact", changefreq: "yearly", priority: "0.6" },
         ];
