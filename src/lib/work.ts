@@ -1,3 +1,5 @@
+import novis from "@/assets/novis-health.jpg";
+
 export type Work = {
   img: string;
   client: string;
@@ -11,12 +13,19 @@ export type Work = {
   href?: string;
 };
 
-// Real client projects only. While this is empty, the Client work page, its menu
+// Real client projects only. If this list is empty, the Client work page, its menu
 // and footer links, the home-page section and the client quotes are all hidden.
-// Example entry (put the screenshot in src/assets and import it):
-//   {
-//     img: screenshot, client: "Client name or Confidential client", title: "What you built",
-//     category: "Web app", problem: "...", built: "...", result: "A measurable result",
-//     tech: ["React"], quote: { text: "...", who: "Name", role: "Role, Company" },
-//   },
-export const work: Work[] = [];
+// Add a `quote` only with the client's real words and permission.
+export const work: Work[] = [
+  {
+    img: novis,
+    client: "Novis Health",
+    title: "Online store for a health brand",
+    category: "E-commerce",
+    problem: "A new Karachi health brand needed to sell its wellness and derma lines online, nationwide, with cash on delivery.",
+    built: "A storefront with a filterable catalogue, discounted product bundles, cart and cash-on-delivery checkout, order tracking, customer accounts, a blog and the regulatory pages the products require.",
+    result: "Live at novis-health.com and taking orders across Pakistan.",
+    tech: ["React", "Supabase", "Vercel"],
+    href: "https://www.novis-health.com/",
+  },
+];

@@ -22,7 +22,7 @@ export const Route = createFileRoute("/work")({
           itemListElement: work.map((w, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            item: { "@type": "CreativeWork", name: w.title, description: w.result, creator: { "@id": `${SITE.url}/#org` } },
+            item: { "@type": "CreativeWork", name: `${w.title} for ${w.client}`, description: w.built, creator: { "@id": `${SITE.url}/#org` }, ...(w.href ? { url: w.href } : {}) },
           })),
         },
       ],
