@@ -45,10 +45,10 @@ function PricingPage() {
       <PageHero eyebrow="Pricing" title="How we price custom builds" description="Three ways to work with us. All start with a written scope." variant="gyro" />
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid border-t border-foreground/80 md:grid-cols-3">
+          <div className="grid border-t border-foreground/80 lg:grid-cols-3">
             {models.map((m, i) => (
               <Reveal key={m.n} delay={i * 0.08}>
-                <div className="flex h-full flex-col border-b border-border p-8 md:border-b-0 md:border-r md:last:border-r-0">
+                <div className="flex h-full flex-col border-b border-border px-1 py-8 sm:p-8 lg:border-b-0 lg:border-r lg:last:border-r-0">
                   <span className="font-mono-label text-primary">0{i + 1}</span>
                   <h3 className="mt-4 text-2xl font-semibold">{m.n}</h3>
                   <p className="mt-3 text-3xl font-semibold">{m.from}</p>
@@ -67,7 +67,7 @@ function PricingPage() {
           <div className="mt-12 border-t border-border">
             {faqs.map((f) => (
               <details key={f.q} className="group border-b border-border py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-semibold">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold sm:text-lg">
                   {f.q}<span className="font-mono-label text-primary transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-3 max-w-2xl text-muted-foreground">{f.a}</p>

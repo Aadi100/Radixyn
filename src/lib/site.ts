@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Radixyn",
-  // Public origin, no trailing slash. Override with VITE_SITE_URL in Vercel once you have a custom domain.
-  url: ((import.meta.env.VITE_SITE_URL as string | undefined) ?? "https://radixyn.vercel.app").replace(/\/$/, ""),
+  // Public origin, no trailing slash. Override with VITE_SITE_URL if the domain ever changes.
+  url: ((import.meta.env.VITE_SITE_URL as string | undefined) ?? "https://radixyn.com").replace(/\/$/, ""),
   tagline: "Software products and custom builds",
   description:
     "Radixyn builds software products, free and paid, and takes on custom projects: web apps, mobile apps, cloud infrastructure and IoT hardware.",
@@ -12,4 +12,9 @@ export const SITE = {
   // Set to false once real products, clients, numbers and quotes are in place.
   // While true, a small "placeholder content" badge shows on every page.
   placeholder: true,
+  // Google AdSense publisher ID: the 16 digits after "pub-" (AdSense > Account > Account information).
+  // Drives both /ads.txt and the ad script in every page's <head>. Leave empty to turn ads off.
+  adsensePublisherId: "9047887218399772",
 };
+
+export const ADSENSE_CLIENT = SITE.adsensePublisherId ? `ca-pub-${SITE.adsensePublisherId}` : "";

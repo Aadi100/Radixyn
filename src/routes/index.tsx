@@ -47,18 +47,19 @@ function HomePage() {
     <>
       <section className="relative isolate overflow-hidden border-b border-foreground/80">
         <div className="bg-grid absolute inset-0 -z-10" />
-        <Scene3D variant="core" className="absolute -right-24 top-4 -z-10 h-[520px] w-[520px] opacity-50 sm:h-[680px] sm:w-[680px] sm:opacity-100 lg:right-0" />
-        <div className="mx-auto max-w-7xl px-4 pb-20 pt-14 sm:px-6 lg:px-8 lg:pb-28 lg:pt-24">
+        <div className="mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 md:pb-20 md:pt-14 lg:px-8 lg:pb-28 lg:pt-24">
           <span className="font-mono-label animate-fade-up text-primary">( Radixyn )</span>
-          <h1 className="mt-8 max-w-4xl animate-fade-up text-[2.6rem] font-semibold leading-[1] sm:text-6xl lg:text-[4.4rem]" style={{ animationDelay: "0.08s" }}>
+          <h1 className="mt-6 max-w-4xl animate-fade-up text-[2.35rem] font-semibold leading-[1.02] sm:text-6xl md:mt-8 lg:text-[4.4rem]" style={{ animationDelay: "0.08s" }}>
             Software we built.
             <br />
             <span className="text-primary">Software we'll build for you.</span>
           </h1>
-          <p className="mt-8 max-w-md animate-fade-up text-lg text-muted-foreground" style={{ animationDelay: "0.16s" }}>
+          <p className="mt-6 max-w-md animate-fade-up text-base text-muted-foreground sm:text-lg md:mt-8" style={{ animationDelay: "0.16s" }}>
             Our own products, some free and some paid. And custom software for people who need something specific.
           </p>
-          <div className="mt-14 grid max-w-3xl animate-fade-up border-t border-foreground/80 sm:grid-cols-2" style={{ animationDelay: "0.24s" }}>
+          {/* In the page flow on phones so it never sits on the text; floats right from md up. */}
+          <Scene3D variant="core" className="relative -z-10 mx-auto h-[300px] w-full max-w-[360px] sm:h-[400px] sm:max-w-[460px] lg:absolute lg:right-0 lg:top-4 lg:h-[680px] lg:w-[680px] lg:max-w-none" />
+          <div className="mt-6 grid lg:mt-14 max-w-3xl animate-fade-up border-t border-foreground/80 sm:grid-cols-2" style={{ animationDelay: "0.24s" }}>
             <Link to="/products" className="row-link group flex items-center justify-between border-b border-border p-5 sm:border-r">
               <span><span className="font-mono-label muted-in-row block text-muted-foreground">Option A</span><span className="text-xl font-semibold">Use our products</span></span>
               <ArrowUpRight className="size-6 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />

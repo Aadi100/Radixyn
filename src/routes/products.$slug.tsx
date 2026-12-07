@@ -62,7 +62,7 @@ function ProductPage() {
         <div className="bg-grid absolute inset-0 -z-10" />
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-20">
           <Reveal>
-            <Link to="/products" className="font-mono-label text-muted-foreground hover:text-primary">&larr; All products</Link>
+            <Link to="/products" className="font-mono-label -my-3 inline-block py-3 text-muted-foreground hover:text-primary">&larr; All products</Link>
             <p className="font-mono-label mt-8 text-primary">( {p.category} )</p>
             <h1 className="mt-4 text-5xl font-semibold leading-[1] sm:text-7xl">{p.title}</h1>
             <p className="mt-6 max-w-md text-xl">{p.tagline}</p>

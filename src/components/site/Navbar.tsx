@@ -25,12 +25,25 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Lock page scroll while the mobile menu is open; close it with Escape.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled
-          ? "border-b border-foreground/80 bg-background/85 backdrop-blur-md"
+        scrolled || open
+          ?"border-b border-foreground/80 bg-background/85 backdrop-blur-md"
           : "bg-transparent",
       )}
     >
@@ -39,7 +52,7 @@ export function Navbar() {
           <span className="text-xl font-extrabold tracking-tight">Radixyn<span className="text-primary">.</span></span>
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {links.map((l) => (
             <li key={l.to}>
               <Link
@@ -56,42 +69,45 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Button asChild className="hidden md:inline-flex">
+          <Button asChild className="hidden sm:inline-flex">
             <Link to="/contact">Request a build</Link>
           </Button>
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="size-11 lg:hidden"
             onClick={() => setOpen((o) => !o)}
-            aria-label="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </Button>
         </div>
       </nav>
 
       {open && (
-        <div className="border-t border-border bg-background/95 backdrop-blur md:hidden">
-          <ul className="space-y-1 px-4 py-4">
-            {links.map((l) => (
+        <div id="mobile-menu" className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-foreground/80 bg-background lg:hidden" data-lenis-prevent>
+          <ul className="px-4 py-2 sm:px-6">
+            {links.map((l, i) => (
               <li key={l.to}>
                 <Link
                   to={l.to}
                   onClick={() => setOpen(false)}
-                  className="block rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
-                  activeProps={{ className: "text-foreground bg-accent" }}
+                  className="flex items-baseline gap-4 border-b border-border py-4 text-2xl font-semibold text-foreground"
+                  activeProps={{ className: "text-primary" }}
                 >
+                  <span className="font-mono-label text-muted-foreground">0{i + 1}</span>
                   {l.label}
                 </Link>
               </li>
             ))}
-            <li>
-              <Button asChild className="w-full">
-                <Link to="/contact" onClick={() => setOpen(false)}>Request a build</Link>
-              </Button>
-            </li>
           </ul>
+          <div className="px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 sm:px-6">
+            <Button asChild size="lg" className="h-12 w-full">
+              <Link to="/contact" onClick={() => setOpen(false)}>Request a build</Link>
+            </Button>
+          </div>
         </div>
       )}
     </header>

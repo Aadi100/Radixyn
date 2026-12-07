@@ -19,7 +19,7 @@ import { Preloader } from "@/components/site/Preloader";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { PlaceholderBadge } from "@/components/site/PlaceholderBadge";
 import { Toaster } from "@/components/ui/sonner";
-import { SITE } from "@/lib/site";
+import { ADSENSE_CLIENT, SITE } from "@/lib/site";
 import { organizationLd, websiteLd } from "@/lib/seo";
 
 function NotFoundComponent() {
@@ -86,6 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: SITE.name },
       { property: "og:locale", content: SITE.locale },
       { name: "twitter:card", content: "summary_large_image" },
+      ...(ADSENSE_CLIENT ? [{ name: "google-adsense-account", content: ADSENSE_CLIENT }] : []),
     ],
     links: [
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
@@ -101,6 +102,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(organizationLd) },
       { type: "application/ld+json", children: JSON.stringify(websiteLd) },
+      ...(ADSENSE_CLIENT
+        ? [{ async: true, src: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`, crossOrigin: "anonymous" as const }]
+        : []),
       {
         children: `(function(){try{var s=localStorage.getItem('theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&m)){document.documentElement.classList.add('dark');}}catch(e){}})();`,
       },
