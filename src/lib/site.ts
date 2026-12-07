@@ -1,7 +1,8 @@
 export const SITE = {
   name: "Radixyn",
-  // Public origin, no trailing slash. Override with VITE_SITE_URL if the domain ever changes.
-  url: ((import.meta.env.VITE_SITE_URL as string | undefined) ?? "https://radixyn.com").replace(/\/$/, ""),
+  // Public origin, no trailing slash. Must match Vercel's primary domain (radixyn.com currently redirects to www).
+  // Override with VITE_SITE_URL if the domain ever changes.
+  url: ((import.meta.env.VITE_SITE_URL as string | undefined) ?? "https://www.radixyn.com").replace(/\/$/, ""),
   tagline: "Software products and custom builds",
   description:
     "Radixyn builds software products, free and paid, and takes on custom projects: web apps, mobile apps, cloud infrastructure and IoT hardware.",
