@@ -10,7 +10,7 @@ export const Route = createFileRoute("/products/")({
   head: () =>
     seo({
       title: "Software products by Radixyn | Free and paid apps",
-      description: `Software built and maintained by Radixyn: ${products.map((p) => p.title).join(", ")}. Each one has a live demo you can try here.`,
+      description: `Software built and run by Radixyn: ${products.map((p) => p.title).join(", ")}. Open a product, try the live demo and use it for free.`,
       path: "/products",
       jsonLd: [
         breadcrumbs([{ name: "Products", path: "/products" }]),

@@ -21,8 +21,8 @@ export const Route = createFileRoute("/products/$slug")({
     const path = `/products/${p.slug}`;
     const price = p.price === "Free" ? "0" : (p.priceLabel.match(/[\d.]+/)?.[0] ?? "0");
     return seo({
-      title: `${p.title}: ${p.tagline.replace(/\.$/, "")} | ${p.category} by Radixyn`,
-      description: `${p.desc} ${p.priceLabel}.`,
+      title: p.metaTitle ?? `${p.title} | ${p.category} by Radixyn`,
+      description: p.metaDescription ?? `${p.desc} ${p.priceLabel}.`,
       path,
       image: p.img,
       imageAlt: `${p.title} screenshot`,
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/products/$slug")({
           "@type": "SoftwareApplication",
           name: p.title,
           description: p.long,
-          applicationCategory: p.category === "Web app" ? "ProductivityApplication" : "BusinessApplication",
+          applicationCategory: p.appCategory ?? "BusinessApplication",
           operatingSystem: "Web",
           url: abs(path),
           image: abs(p.img),

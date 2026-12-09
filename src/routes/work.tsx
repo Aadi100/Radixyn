@@ -11,7 +11,9 @@ export const Route = createFileRoute("/work")({
   head: () =>
     seo({
       title: "Client work and case studies | Radixyn",
-      description: "Custom software Radixyn has built for clients: the problem each one had, what we built, and the result.",
+      description: work.length
+        ? `Custom software Radixyn has built for clients, such as ${work[0].title.toLowerCase()} for ${work[0].client}: the problem, what we built and the result.`
+        : "Custom software Radixyn has built for clients: the problem each one had, what we built, and the result.",
       path: "/work",
       noindex: work.length === 0,
       jsonLd: [

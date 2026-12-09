@@ -2,7 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
+import { ArrowUpRight } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { products } from "@/lib/products";
+import { work } from "@/lib/work";
 import { abs, breadcrumbs, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
@@ -49,6 +52,35 @@ function AboutPage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-foreground/80 py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-mono-label text-muted-foreground">( What we have shipped )</h2>
+          <div className="mt-6 border-t border-border">
+            {products.map((p) => (
+              <Link key={p.slug} to="/products/$slug" params={{ slug: p.slug }} className="group row-link flex items-start justify-between gap-6 border-b border-border px-1 py-6 sm:px-4">
+                <span>
+                  <span className="block text-xl font-semibold">{p.title}</span>
+                  <span className="muted-in-row mt-1 block text-sm text-muted-foreground">Our own product. {p.desc}</span>
+                </span>
+                <ArrowUpRight className="mt-1 size-6 shrink-0" />
+              </Link>
+            ))}
+            {work.map((w) => (
+              <Link key={w.title} to="/work" className="group row-link flex items-start justify-between gap-6 border-b border-border px-1 py-6 sm:px-4">
+                <span>
+                  <span className="block text-xl font-semibold">{w.title} for {w.client}</span>
+                  <span className="muted-in-row mt-1 block text-sm text-muted-foreground">Client project. {w.built}</span>
+                </span>
+                <ArrowUpRight className="mt-1 size-6 shrink-0" />
+              </Link>
+            ))}
+          </div>
+          <p className="mt-8 text-muted-foreground">
+            Looking for something built? See our <Link to="/services" className="text-primary underline underline-offset-4">custom software services</Link> or <Link to="/contact" className="text-primary underline underline-offset-4">get in touch</Link>.
+          </p>
         </div>
       </section>
     </>

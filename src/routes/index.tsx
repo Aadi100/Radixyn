@@ -9,13 +9,14 @@ import { Configurator } from "@/components/site/Configurator";
 import { Magnetic } from "@/components/site/Magnetic";
 import { products } from "@/lib/products";
 import { work } from "@/lib/work";
+import { services } from "@/lib/services";
 import { SITE } from "@/lib/site";
 import { abs, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () =>
     seo({
-      title: `${SITE.name} | ${SITE.tagline}`,
+      title: "Custom Software Development & Products | Radixyn",
       description: SITE.description,
       path: "/",
       jsonLd: [{
@@ -41,14 +42,14 @@ function HomePage() {
       <section className="relative isolate overflow-hidden border-b border-foreground/80">
         <div className="bg-grid absolute inset-0 -z-10" />
         <div className="mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 md:pb-20 md:pt-14 lg:px-8 lg:pb-28 lg:pt-24">
-          <span className="font-mono-label animate-fade-up text-primary">( Radixyn )</span>
+          <span className="font-mono-label animate-fade-up text-primary">( Radixyn / custom software studio )</span>
           <h1 className="mt-6 max-w-4xl animate-fade-up text-[2.35rem] font-semibold leading-[1.02] sm:text-6xl md:mt-8 lg:text-[4.4rem]" style={{ animationDelay: "0.08s" }}>
             Software we built.
             <br />
             <span className="text-primary">Software we'll build for you.</span>
           </h1>
           <p className="mt-6 max-w-md animate-fade-up text-base text-muted-foreground sm:text-lg md:mt-8" style={{ animationDelay: "0.16s" }}>
-            Our own products, like a free AI checker and humanizer. And custom software for people who need something specific.
+            Our own products, like a free AI checker and humanizer. And custom web, mobile, cloud and IoT software for people who need something specific.
           </p>
           {/* In the page flow on phones so it never sits on the text; floats right from md up. */}
           <Scene3D variant="core" className="relative -z-10 mx-auto h-[300px] w-full max-w-[360px] sm:h-[400px] sm:max-w-[460px] lg:absolute lg:right-0 lg:top-4 lg:h-[680px] lg:w-[680px] lg:max-w-none" />
@@ -86,6 +87,25 @@ function HomePage() {
           </div>
         </section>
       )}
+
+      <section className="border-t border-foreground/80 py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader eyebrow="Custom software" title="What we build for clients" description="Six kinds of project, each with its own page: what it covers, how we work and the questions people ask." />
+          <div className="mt-12 grid border-t border-border md:grid-cols-2">
+            {services.map((s, i) => (
+              <Reveal key={s.slug} delay={(i % 2) * 0.06}>
+                <Link to="/services/$slug" params={{ slug: s.slug }} className="group row-link flex items-start justify-between gap-6 border-b border-border px-1 py-6 sm:px-4 md:odd:border-r">
+                  <span>
+                    <span className="block text-xl font-semibold">{s.h1}</span>
+                    <span className="muted-in-row mt-2 block text-sm text-muted-foreground">{s.summary}</span>
+                  </span>
+                  <ArrowUpRight className="mt-1 size-6 shrink-0" />
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="border-y border-foreground/80 bg-muted/40 py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

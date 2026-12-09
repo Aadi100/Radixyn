@@ -63,6 +63,8 @@ export const organizationLd = {
   email: SITE.email,
   description: SITE.description,
   sameAs: [SITE.github],
+  knowsAbout: ["Custom software development", "Web application development", "Mobile app development", "Cloud infrastructure and DevOps", "IoT and firmware development", "Product design", "Software code audits"],
+  areaServed: "Worldwide",
   contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: SITE.email, availableLanguage: ["English"] }],
 };
 

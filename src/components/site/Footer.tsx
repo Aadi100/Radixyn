@@ -3,13 +3,17 @@ import { Github, Mail } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { work } from "@/lib/work";
 import { changelog } from "@/lib/changelog";
+import { services } from "@/lib/services";
+
+const linkCls = "block py-2 hover:text-foreground md:py-1";
+const headCls = "text-sm font-semibold";
 
 export function Footer() {
   return (
     <footer className="border-t border-foreground/80 bg-background">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div className="md:col-span-2">
+        <div className="grid gap-10 md:grid-cols-3 lg:grid-cols-5">
+          <div className="md:col-span-3 lg:col-span-2">
             <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold">
               <span className="text-xl font-extrabold tracking-tight">Radixyn<span className="text-primary">.</span></span>
             </Link>
@@ -27,7 +31,7 @@ export function Footer() {
                   aria-label={label}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex size-11 items-center md:size-9 justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                  className="flex size-11 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary md:size-9"
                 >
                   <Icon className="size-4" />
                 </a>
@@ -35,21 +39,30 @@ export function Footer() {
             </div>
           </div>
 
-          <div>
-            <h4 className="text-sm font-semibold">Company</h4>
-            <ul className="mt-2 grid grid-cols-2 gap-x-6 text-sm text-muted-foreground md:block">
-              <li><Link to="/pricing" className="block py-2 hover:text-foreground md:py-1">Pricing</Link></li>
-              {changelog.length > 0 && <li><Link to="/changelog" className="block py-2 hover:text-foreground md:py-1">Changelog</Link></li>}
-              <li><Link to="/about" className="block py-2 hover:text-foreground md:py-1">About</Link></li>
-              <li><Link to="/products" className="block py-2 hover:text-foreground md:py-1">Products</Link></li>
-              {work.length > 0 && <li><Link to="/work" className="block py-2 hover:text-foreground md:py-1">Client work</Link></li>}
-              <li><Link to="/services" className="block py-2 hover:text-foreground md:py-1">Custom builds</Link></li>
-              <li><Link to="/contact" className="block py-2 hover:text-foreground md:py-1">Contact</Link></li>
+          <nav aria-label="Services">
+            <h2 className={headCls}>Services</h2>
+            <ul className="mt-2 text-sm text-muted-foreground">
+              {services.map((s) => (
+                <li key={s.slug}><Link to="/services/$slug" params={{ slug: s.slug }} className={linkCls}>{s.name}</Link></li>
+              ))}
             </ul>
-          </div>
+          </nav>
+
+          <nav aria-label="Company">
+            <h2 className={headCls}>Company</h2>
+            <ul className="mt-2 text-sm text-muted-foreground">
+              <li><Link to="/products" className={linkCls}>Products</Link></li>
+              <li><a href="https://humanizer.radixyn.com/" className={linkCls}>Humanizer &amp; AI Checker</a></li>
+              {work.length > 0 && <li><Link to="/work" className={linkCls}>Client work</Link></li>}
+              <li><Link to="/pricing" className={linkCls}>Pricing</Link></li>
+              {changelog.length > 0 && <li><Link to="/changelog" className={linkCls}>Changelog</Link></li>}
+              <li><Link to="/about" className={linkCls}>About</Link></li>
+              <li><Link to="/contact" className={linkCls}>Contact</Link></li>
+            </ul>
+          </nav>
 
           <div>
-            <h4 className="text-sm font-semibold">Contact</h4>
+            <h2 className={headCls}>Contact</h2>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
                 <Mail className="size-4 text-primary" />

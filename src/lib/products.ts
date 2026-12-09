@@ -26,6 +26,9 @@ export type Product = {
   buyUrl?: string; // Stripe / Lemon Squeezy payment link for paid products
   repoUrl?: string; // public repo for open-source products
   liveUrl?: string; // where the product runs, if it's a hosted app
+  appCategory?: string; // schema.org applicationCategory, e.g. UtilitiesApplication, BusinessApplication
+  metaTitle?: string; // <title>, under about 60 characters. Falls back to a generated one.
+  metaDescription?: string; // 120 to 160 characters. Falls back to `desc`.
 };
 
 export const products: Product[] = [
@@ -41,6 +44,10 @@ export const products: Product[] = [
     price: "Free",
     priceLabel: "Free",
     liveUrl: "https://humanizer.radixyn.com/",
+    appCategory: "UtilitiesApplication",
+    metaTitle: "Free AI Checker & AI Humanizer | Radixyn",
+    metaDescription:
+      "Check text for AI writing patterns sentence by sentence, then humanize it in your tone. Free, no sign-up, and your text is never stored. Built by Radixyn.",
     features: [
       { t: "Sentence-by-sentence AI check", d: "Each sentence is marked low, mixed or high, with the exact phrases and patterns behind the score." },
       { t: "Humanize in your tone", d: "Fast Polish swaps stock phrases and varies rhythm. Pick natural, casual, professional or academic, at light, medium or strong." },

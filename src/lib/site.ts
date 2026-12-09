@@ -3,9 +3,9 @@ export const SITE = {
   // Public origin, no trailing slash. Must match Vercel's primary domain (radixyn.com currently redirects to www).
   // Override with VITE_SITE_URL if the domain ever changes.
   url: ((import.meta.env.VITE_SITE_URL as string | undefined) ?? "https://www.radixyn.com").replace(/\/$/, ""),
-  tagline: "Software products and custom builds",
+  tagline: "Custom software development & products",
   description:
-    "Radixyn builds its own software products, including a free AI checker and humanizer, and takes on custom projects: web apps, mobile apps, cloud infrastructure and IoT hardware.",
+    "Radixyn builds its own software, including a free AI checker and humanizer, and custom web, mobile, cloud and IoT software for clients.",
   email: "hello@radixyn.com",
   github: "https://github.com/Aadi100",
   locale: "en_US",

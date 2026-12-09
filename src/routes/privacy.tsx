@@ -8,7 +8,7 @@ const UPDATED = "2026-12-07";
 export const Route = createFileRoute("/privacy")({
   head: () =>
     seo({
-      title: "Privacy Policy | Radixyn",
+      title: "Privacy Policy and Advertising Cookies | Radixyn",
       description: "How Radixyn handles your data: advertising cookies from Google AdSense, contact form messages, hosting logs, and how to opt out.",
       path: "/privacy",
       jsonLd: [breadcrumbs([{ name: "Privacy Policy", path: "/privacy" }])],
