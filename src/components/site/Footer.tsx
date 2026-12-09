@@ -53,6 +53,7 @@ export function Footer() {
             <ul className="mt-2 text-sm text-muted-foreground">
               <li><Link to="/products" className={linkCls}>Products</Link></li>
               <li><a href="https://humanizer.radixyn.com/" className={linkCls}>Humanizer &amp; AI Checker</a></li>
+              <li><a href="https://clipstudio.radixyn.com/" className={linkCls}>Clip Studio</a></li>
               {work.length > 0 && <li><Link to="/work" className={linkCls}>Client work</Link></li>}
               <li><Link to="/pricing" className={linkCls}>Pricing</Link></li>
               {changelog.length > 0 && <li><Link to="/changelog" className={linkCls}>Changelog</Link></li>}

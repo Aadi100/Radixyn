@@ -19,7 +19,7 @@ export const Route = createFileRoute("/products/$slug")({
   head: ({ loaderData: p }) => {
     if (!p) return seo({ title: "Product not found | Radixyn", description: SITE.description, path: "/products", noindex: true });
     const path = `/products/${p.slug}`;
-    const price = p.price === "Free" ? "0" : (p.priceLabel.match(/[\d.]+/)?.[0] ?? "0");
+    const price = p.price === "Free" ? "0" : p.priceLabel.match(/[\d.]+/)?.[0];
     return seo({
       title: p.metaTitle ?? `${p.title} | ${p.category} by Radixyn`,
       description: p.metaDescription ?? `${p.desc} ${p.priceLabel}.`,
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/products/$slug")({
           publisher: { "@id": `${SITE.url}/#org` },
           ...(p.repoUrl ? { codeRepository: p.repoUrl } : {}),
           ...(p.liveUrl ? { sameAs: [p.liveUrl], installUrl: p.liveUrl } : {}),
-          offers: { "@type": "Offer", price, priceCurrency: "USD", url: abs(path), availability: "https://schema.org/InStock" },
+          offers: { "@type": "Offer", ...(price ? { price } : {}), priceCurrency: "USD", url: abs(path), availability: "https://schema.org/InStock" },
         },
       ],
     });
@@ -58,7 +58,7 @@ function ProductPage() {
   const buy = p.liveUrl ?? (p.price === "Free" ? p.repoUrl ?? "/contact" : p.buyUrl ?? `mailto:${SITE.email}?subject=Buy ${p.title}`);
   const external = buy.startsWith("http") || buy.startsWith("mailto");
   const cta = p.liveUrl
-    ? p.price === "Free" ? "Use it free" : `Start for ${p.priceLabel}`
+    ? p.price === "Free" ? "Use it free" : `Open ${p.title}`
     : p.price === "Free" ? (p.repoUrl ? "Get it on GitHub" : "Use it free") : `Buy for ${p.priceLabel}`;
   return (
     <>
@@ -105,9 +105,13 @@ function ProductPage() {
 
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader eyebrow="Try it" title="Use it right here" description="This demo runs in your browser. Nothing is saved." />
-          <div className="mt-12 grid gap-10 lg:grid-cols-2">
-            <Reveal><ProductDemo demo={p.demo} /></Reveal>
+          {p.demo ? (
+            <SectionHeader eyebrow="Try it" title="Use it right here" description="This demo runs in your browser. Nothing is saved." />
+          ) : (
+            <SectionHeader eyebrow="About" title={`What ${p.title} does`} />
+          )}
+          <div className={"mt-12 grid gap-10 " + (p.demo ? "lg:grid-cols-2" : "max-w-3xl")}>
+            {p.demo && <Reveal><ProductDemo demo={p.demo} /></Reveal>}
             <Reveal delay={0.1}>
               <p className="text-lg text-muted-foreground">{p.long}</p>
               <div className="mt-6 flex flex-wrap gap-2">

@@ -1,4 +1,5 @@
 ﻿import humanizer from "@/assets/humanizer.jpg";
+import clipStudio from "@/assets/clip-studio.jpg";
 
 export type Demo =
   | { type: "phrases" }
@@ -21,7 +22,7 @@ export type Product = {
   priceLabel: string;
   features: { t: string; d: string }[];
   stats: { k: string; v: string }[];
-  demo: Demo;
+  demo?: Demo; // only for a real interactive slice of the product; omit otherwise
   releases: Release[];
   buyUrl?: string; // Stripe / Lemon Squeezy payment link for paid products
   repoUrl?: string; // public repo for open-source products
@@ -55,6 +56,31 @@ export const products: Product[] = [
     ],
     stats: [{ k: "Free", v: "No sign-up" }, { k: "15k", v: "Characters per check" }, { k: "0", v: "Texts stored" }],
     demo: { type: "phrases" },
+    releases: [],
+  },
+  {
+    slug: "clip-studio",
+    img: clipStudio,
+    title: "Clip Studio",
+    tagline: "Turn clips into finished videos.",
+    category: "Web app",
+    desc: "Finds the best Twitch and YouTube moments and edits them into Shorts, compilations and story videos with a voice, captions and a thumbnail. Pay per use.",
+    long: "Clip Studio finds the best moments on Twitch and YouTube by game, topic or creator, then edits them into vertical Shorts, long compilations or AI story videos, with a narrator voice, burned-in captions and a thumbnail. Every clip credits its creator and links the original, and a safety check runs on each one. Upload to your own YouTube channel automatically or hold videos for review, and schedule the studio to make videos for you. You pay with tokens for what you use, new members start with free tokens, and a failed video costs nothing.",
+    tech: ["Web app", "AI voice & writing", "YouTube upload"],
+    price: "Paid",
+    priceLabel: "Pay per use",
+    liveUrl: "https://clipstudio.radixyn.com/",
+    appCategory: "MultimediaApplication",
+    metaTitle: "Clip Studio: Turn Clips into YouTube Videos | Radixyn",
+    metaDescription:
+      "Find the best Twitch and YouTube moments and turn them into Shorts, compilations and story videos with voice, captions and thumbnails. Start free, pay per use.",
+    features: [
+      { t: "Find the moment", d: "Search Twitch and YouTube by game, topic or creator, in Normal, Trending or Creative Commons mode. Every clip credits its creator and links the original." },
+      { t: "Shorts, compilations and story videos", d: "Make a vertical Short, join many clips into one long video, or pick a genre and let AI write, draw and narrate a story." },
+      { t: "Voice, captions and thumbnails", d: "An AI narrator, burned-in captions and a thumbnail in eight styles, with your own colours and logo." },
+      { t: "Upload with control", d: "Upload to your own YouTube channel automatically or hold for review, Unlisted first, with a daily upload limit and a safety check on every clip." },
+    ],
+    stats: [{ k: "Tokens", v: "Pay for what you use" }, { k: "Free", v: "Tokens to start" }, { k: "0", v: "Cost if a video fails" }],
     releases: [],
   },
 ];
