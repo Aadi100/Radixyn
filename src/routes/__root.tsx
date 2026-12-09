@@ -1,8 +1,7 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouterState,
   useRouter,
   HeadContent,
@@ -20,7 +19,6 @@ import { Cursor } from "@/components/site/Cursor";
 import { Preloader } from "@/components/site/Preloader";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { PlaceholderBadge } from "@/components/site/PlaceholderBadge";
-import { Toaster } from "@/components/ui/sonner";
 import { ADSENSE_CLIENT, SITE } from "@/lib/site";
 import { organizationLd, websiteLd } from "@/lib/seo";
 
@@ -74,7 +72,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -120,7 +118,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: the inline head script adds `dark` / `rx-skip` classes before React loads.
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -133,22 +132,18 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
-    <QueryClientProvider client={queryClient}>
-      <div className="flex min-h-screen flex-col">
-        <Preloader />
-        <SmoothScroll />
-        <Cursor />
-        <PlaceholderBadge />
-        <Navbar />
-        <main className="flex-1 pt-16">
-          <div key={pathname} className="page-in"><Outlet /></div>
-        </main>
-        <Footer />
-        <Toaster richColors position="top-right" />
-      </div>
-    </QueryClientProvider>
+    <div className="flex min-h-screen flex-col">
+      <Preloader />
+      <SmoothScroll />
+      <Cursor />
+      <PlaceholderBadge />
+      <Navbar />
+      <main className="flex-1 pt-16">
+        <div key={pathname} className="page-in"><Outlet /></div>
+      </main>
+      <Footer />
+    </div>
   );
 }

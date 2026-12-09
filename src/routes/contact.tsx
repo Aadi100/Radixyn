@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { PageHero } from "@/components/site/PageHero";
 import { toast } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
 import { SITE } from "@/lib/site";
 import { abs, breadcrumbs, seo } from "@/lib/seo";
 
@@ -65,6 +66,8 @@ function ContactPage() {
 
   return (
     <>
+      {/* Toasts are only used by this form, so the toast library loads with this page, not the whole site. */}
+      <Toaster richColors position="top-right" />
       <PageHero eyebrow="Contact" title="Contact us" description="Ask about a product or describe what you want built. We reply within one business day." variant="gyro" />
 
       <section className="py-24">
