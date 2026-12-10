@@ -6,7 +6,7 @@ export const SITE = {
   tagline: "Custom software development & products",
   description:
     "Radixyn builds its own software, including a free AI checker and humanizer, and custom web, mobile, cloud and IoT software for clients.",
-  email: "hello@radixyn.com",
+  email: "contact@radixyn.com",
   github: "https://github.com/Aadi100",
   locale: "en_US",
   themeColor: "#14120f",
